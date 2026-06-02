@@ -11,7 +11,8 @@
     "start": "node src/index.js",
     "dry-run": "node src/index.js --dry-run",
     "apply": "node src/index.js --apply",
-    "fill-tarefas": "node src/fillTarefas.js"
+    "fill-tarefas": "node src/fillTarefas.js",
+    "get-ids": "node src/getIds.js"
   },
   "dependencies": {
     "dotenv": "^16.4.5"

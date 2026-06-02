@@ -49,10 +49,22 @@ Primeira execucao recomendada:
 npm run dry-run
 ```
 
+Consultar no Azure os IDs das tasks ja existentes e gravar esses IDs no `tarefas.json`:
+
+```bash
+yarn get-ids
+```
+
 Executar apenas uma historia especifica:
 
 ```bash
 node src/index.js --dry-run --story "[PRECIFICAÇÃO] Alerta e histórico de avaliações por placa"
+```
+
+Consultar IDs apenas para uma historia especifica:
+
+```bash
+node src/getIds.js --story "[PRECIFICAÇÃO] Alerta e histórico de avaliações por placa"
 ```
 
 Criacao real:
@@ -69,10 +81,12 @@ npm run apply
 - Copia `Area Path` e `Iteration Path` do PBI pai para a Task filha
 - Pula tasks duplicadas quando ja existe uma Task filha com o mesmo titulo normalizado sob o mesmo pai
 - Em `dry-run`, consulta o Azure DevOps normalmente, mas nao cria itens
+- Em `get-ids`, consulta o Azure DevOps, localiza as tasks filhas ja existentes e grava o campo `id` em cada objeto do `tarefas.json`
 
 ## Observacoes
 
 - O gerador do `tarefas.json` remove marcadores tecnicos no inicio das tasks, como codigos entre crases, e ignora sufixos de rastreabilidade para manter o JSON limpo.
+- O comando `get-ids` regrava o `tarefas.json` com os IDs encontrados. Se uma task nao for encontrada sob a historia correspondente, o campo `id` dela e removido para evitar dado obsoleto.
 - A URL de sprint ou taskboard nao entra nas chamadas REST. O codigo usa apenas a URL base da organizacao configurada em `AZDO_ORG_URL`.
 - Se o processo do Azure DevOps exigir campos obrigatorios adicionais para `Task`, ajuste o payload de criacao em `src/azureDevopsClient.js`.
 - Se quiser alterar as tags por ambiente, ajuste apenas o valor de `AZDO_ENVIROMENT_TAG_MAP` no `.env`.
