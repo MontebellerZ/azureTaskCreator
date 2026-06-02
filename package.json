@@ -1,0 +1,19 @@
+{
+  "name": "azure-task-creator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Create Azure DevOps child tasks from tarefas.json.",
+  "type": "module",
+  "engines": {
+    "node": ">=18.17.0"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "dry-run": "node src/index.js --dry-run",
+    "apply": "node src/index.js --apply",
+    "fill-tarefas": "node src/fillTarefas.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5"
+  }
+}
